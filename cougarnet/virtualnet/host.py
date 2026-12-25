@@ -339,7 +339,7 @@ class HostConfig:
                     prog = os.path.join(self.cwd, os.path.normpath(prog))
                 fh.write(f'    send-keys "{ready_cmd}" C-m \\; \\\n')
                 fh.write(f'    send-keys "history -c ; clear" C-m \\; \\\n')
-                fh.write(f'    send-keys "{prog}" C-m \\; \\\n')
+                fh.write(f'    send-keys "{sys.executable} {prog}" C-m \\; \\\n')
                 fh.write(f'    select-window -t "{MAIN_WINDOW_NAME}" \\; \\\n')
                 if self.prog_window == 'split':
                     # split window, and make new pane the focus

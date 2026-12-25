@@ -20,6 +20,7 @@
 socket and sends them to a UNIX domain socket, and vice-versa.'''
 
 import os
+import sys
 
 from importlib import resources
 from cougarnet.globals import SYS_HELPER_MODULE
@@ -33,7 +34,7 @@ class RawPktHelperManager(SysHelperManager):
 
     def __init__(self, pid, *ints):
         with resources.as_file(RAWPKT_SCRIPT) as script_path:
-            cmd = ['nsenter', '--target', str(pid), '--all', str(script_path)]
+            cmd = ['nsenter', '--target', str(pid), '--all', sys.executable, str(script_path)]
             dir1, dir2, new_ints = self.consolidate_dirs(ints)
             if dir1 and dir2:
                 # Use the --raw-sock-directory and --user-sock-directory options to

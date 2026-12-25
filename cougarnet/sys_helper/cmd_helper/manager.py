@@ -22,6 +22,7 @@ requests for commands that require privileges and executes those commands.'''
 import os
 import socket
 import subprocess
+import sys
 
 from importlib import resources
 from cougarnet.globals import SYS_HELPER_MODULE
@@ -53,9 +54,9 @@ class SysCmdHelperManager(SysHelperManager):
 
     def __init__(self, remote_sock, local_sock, verbose=False):
         with resources.as_file(SYSCMD_SCRIPT) as script_path:
-            pre_cmd = ['sudo', str(script_path), '-h']
-            cmd = ['sudo', '-P', '-u', 'root',
-                    '-g', f'#{os.getegid()}', str(script_path)]
+            pre_cmd = ['sudo', sys.executable, str(script_path), '-h']
+            cmd = ['sudo', '-P', '-u', 'root', '-g', f'#{os.getegid()}', 
+                   sys.executable, str(script_path)]
 
             if verbose:
                 cmd.append('--verbose')
