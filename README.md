@@ -921,6 +921,11 @@ In either case (terminal or not), the program will have access to all the
 [environment variables](#environment) associated with the virtual
 host.
 
+If the program is a Python script with suffix `.py`, the program will be run 
+with the Python binary at `sys.executable`. This means that if Cougarnet is 
+installed in a virtual environment, the program will run within the same 
+virtual environment allowing it to import Cougarnet modules.
+
 Suppose `loop.sh` (in the current directory) contains the following:
 
 ```bash

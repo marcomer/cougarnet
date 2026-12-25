@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from cougarnet.errors import ConfigurationError
 from cougarnet.globals import *
@@ -316,6 +317,11 @@ class HostConfig:
         '''Create the script that is to be run by the virtual host after its
         network configuration has been applied.'''
 
+        # if prog is python script, run using sys.executable so it can run in same venv
+        if self.prog is not None:
+            if Path(self.prog.split('|')[0]).suffix.lower() == ".py":
+                self.prog = f"{sys.executable}|{self.prog}"
+
         fd = os.open(self.startup_script_file, os.O_WRONLY | os.O_CREAT, 0o755)
         with open(fd, 'w') as fh:
             fh.write('#!/bin/bash\n')
@@ -339,7 +345,7 @@ class HostConfig:
                     prog = os.path.join(self.cwd, os.path.normpath(prog))
                 fh.write(f'    send-keys "{ready_cmd}" C-m \\; \\\n')
                 fh.write(f'    send-keys "history -c ; clear" C-m \\; \\\n')
-                fh.write(f'    send-keys "{sys.executable} {prog}" C-m \\; \\\n')
+                fh.write(f'    send-keys "{prog}" C-m \\; \\\n')
                 fh.write(f'    select-window -t "{MAIN_WINDOW_NAME}" \\; \\\n')
                 if self.prog_window == 'split':
                     # split window, and make new pane the focus
