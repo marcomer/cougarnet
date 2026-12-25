@@ -25,14 +25,14 @@ from importlib import resources
 from cougarnet.globals import SYS_HELPER_MODULE
 from cougarnet.sys_helper.manager import SysHelperManager
 
-RAWPKT_HELPER_SCRIPT = resources.files(SYS_HELPER_MODULE) / 'util' / 'rawpkt_helper'
+RAWPKT_SCRIPT = resources.files(SYS_HELPER_MODULE) / 'scripts' / 'rawpkt_service'
 
 class RawPktHelperManager(SysHelperManager):
     '''A class for creating and managing a process that captures packets from a
     raw socket and sends them to a UNIX domain socket, and vice-versa.'''
 
     def __init__(self, pid, *ints):
-        with resources.as_file(RAWPKT_HELPER_SCRIPT) as script_path:
+        with resources.as_file(RAWPKT_SCRIPT) as script_path:
             cmd = ['nsenter', '--target', str(pid), '--all', str(script_path)]
             dir1, dir2, new_ints = self.consolidate_dirs(ints)
             if dir1 and dir2:

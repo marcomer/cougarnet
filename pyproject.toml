@@ -22,8 +22,8 @@ cougarnet = "cougarnet.virtualnet:main"
 
 [tool.setuptools.packages.find]
 include = ["cougarnet*"]
-exclude = ["sys_helper/util*"]
+exclude = ["sys_helper/scripts*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-cougarnet = ["sys_helper/util/*"]
+cougarnet = ["sys_helper/scripts/*"]
