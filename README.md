@@ -118,17 +118,16 @@ Now restart FRR, with something like the following:
 sudo systemctl restart frr.service
 ```
 
-To install Cougarnet, run the following:
-
+To install Cougarnet in a virtual environment, run the following command within 
+your virtual environment:
 ```bash
-sudo pip3 install --root-user-action ignore --break-system-packages .
+pip3 install git+https://github.com/cdeccio/cougarnet.git
 ```
 
-Note that using the `--root-user-action` and `--break-system-packages` options
-is
-[not recommended](#https://packaging.python.org/en/latest/tutorials/installing-packages/),
-but due to the complexity of this package, it is the best option at the moment.
-In the future, a more effective installation will be found.
+Cougarnet can be installed directly to your system's global Python environment 
+by running the `pip install` command as the root user and adding 
+`--break-system-packages`, but this is
+[not recommended](https://packaging.python.org/en/latest/tutorials/installing-packages/).
 
 
 # Working Examples
